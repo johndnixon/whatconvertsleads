@@ -1,0 +1,42 @@
+/*
+ * Styles for the "temporarily or permanently?" prompt on the Plugins screen.
+ * Every rule starts with .whatcleads- so nothing else in the admin is touched.
+ */
+
+.whatcleads-deactivate-dialog {
+    box-sizing: border-box;
+    width: min(32rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 3px 30px rgba(0, 0, 0, 0.3);
+}
+
+.whatcleads-deactivate-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.whatcleads-deactivate-dialog h2 {
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.whatcleads-deactivate-choice {
+    margin: 0 0 1.25rem;
+}
+
+.whatcleads-deactivate-choice p {
+    margin: 0.5rem 0 0;
+}
+
+.whatcleads-deactivate-remove.button {
+    color: #b32d2e;
+    border-color: #b32d2e;
+}
+
+.whatcleads-deactivate-remove.button:hover,
+.whatcleads-deactivate-remove.button:focus {
+    color: #8a2424;
+    border-color: #8a2424;
+    background: #fcf0f1;
+}

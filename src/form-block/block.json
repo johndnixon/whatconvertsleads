@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "whatconvertsleads/form",
+	"title": "WhatConverts Form",
+	"category": "widgets",
+	"icon": "email",
+	"description": "A contact form that sends each submission to WhatConverts as a lead.",
+	"keywords": [ "contact", "lead", "form", "whatconverts" ],
+	"textdomain": "whatconvertsleads",
+	"attributes": {
+		"formName": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js"
+}

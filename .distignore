@@ -1,0 +1,38 @@
+# Files that stay in the repository but are left out of the release zip.
+# Used by bin/build.sh (rsync --exclude-from format). A leading slash means
+# "at the plugin root only".
+
+# Version control and editors
+.git
+.gitignore
+.gitattributes
+.github
+.idea
+.vscode
+.DS_Store
+
+# Tests and their configuration
+/tests
+/phpunit.xml.dist
+/phpunit.xml
+/phpcs.xml.dist
+.phpunit.cache
+.phpunit.result.cache
+
+# Dependency manifests. The release carries a ready-built vendor/ folder
+# (production packages only), so these are not needed at runtime.
+/composer.json
+/composer.lock
+
+# Build tooling and output. The React source in src/ is deliberately NOT listed
+# here: it ships with the plugin so the compiled build/ files can be read and
+# rebuilt (a WordPress.org requirement for compiled code).
+/bin
+/dist
+/node_modules
+/package.json
+/package-lock.json
+/DECISIONS.md
+/webpack.config.js
+/.distignore
+/.editorconfig

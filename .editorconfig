@@ -1,0 +1,22 @@
+# Settings most editors read, so every file is saved the same way.
+# Matches the WordPress coding standards (tabs, LF) and what the lint step
+# (wp-scripts lint-js, which runs Prettier) expects: a newline at the end of every file.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+
+[*.md]
+trim_trailing_whitespace = false
+
+[package-lock.json]
+indent_style = space
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2

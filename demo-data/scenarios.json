@@ -1,0 +1,8 @@
+{
+  "401": {"description": "Authentication failed. Body copied from the live API. A form submission is kept and retried, because the admin can fix the credentials.", "status": 401, "body": {"error_message": "Authentication not provided."}},
+  "429": {"description": "Rate limited. Temporary: safe to retry later.", "status": 429, "body": {"error_message": "Too many requests. Please slow down and try again."}},
+  "500": {"description": "Server error. Temporary: safe to retry later.", "status": 500, "body": {"error_message": "An unexpected error occurred. Please try again."}},
+  "400": {"description": "Request rejected. Permanent: the admin should see the message, no retry.", "status": 400, "body": {"error_message": "The email_address parameter is not a valid email address."}},
+  "timeout": {"description": "No response in time. Temporary: safe to retry later.", "wp_error": {"code": "http_request_failed", "message": "cURL error 28: Operation timed out after 15001 milliseconds with 0 bytes received"}},
+  "flaky": {"description": "Creating a lead fails twice in a row with a temporary server error, then works, and the count starts again. Listing leads always works. Use it to watch the retry queue.", "applies_to": "POST leads", "fail_times": 2, "status": 503, "body": {"error_message": "The service is temporarily unavailable. Please try again shortly."}}
+}

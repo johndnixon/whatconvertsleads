@@ -1,0 +1,29 @@
+{
+	"name": "whatconvertsleads",
+	"version": "0.1.0",
+	"description": "Build tooling for the WhatConverts Lead Connector admin screens.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src assets/form.js assets/deactivate.js",
+		"test:js": "wp-scripts test-unit-js --config tests/js/jest.config.js",
+		"format": "wp-scripts format src"
+	},
+	"engines": {
+		"node": ">=22.13.0",
+		"npm": ">=10"
+	},
+	"devDependencies": {
+		"@testing-library/jest-dom": "6.9.1",
+		"@testing-library/react": "14.3.1",
+		"@wordpress/api-fetch": "6.39.13",
+		"@wordpress/components": "25.8.14",
+		"@wordpress/element": "5.19.13",
+		"@wordpress/i18n": "4.42.13",
+		"@wordpress/scripts": "35.0.0",
+		"react": "18.2.0",
+		"react-dom": "18.2.0"
+	}
+}

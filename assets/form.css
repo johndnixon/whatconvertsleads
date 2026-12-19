@@ -1,0 +1,133 @@
+/*
+ * Styles for the WhatConverts form (shortcode and block).
+ *
+ * Kept deliberately light: the form takes its fonts and colours from the
+ * theme, and only the layout, the error states and the phone field are set
+ * here. Every rule starts with .whatcleads- so nothing else on the page is
+ * touched.
+ */
+
+.whatcleads-form-wrap {
+    max-width: 40rem;
+}
+
+.whatcleads-form {
+    display: block;
+}
+
+.whatcleads-form[hidden] {
+    display: none;
+}
+
+.whatcleads-note {
+    margin: 0 0 1em;
+    font-size: 0.875em;
+}
+
+.whatcleads-field {
+    margin: 0 0 1.25em;
+}
+
+.whatcleads-field label {
+    display: block;
+    margin-bottom: 0.35em;
+    font-weight: 600;
+}
+
+.whatcleads-field input[type="text"],
+.whatcleads-field input[type="email"],
+.whatcleads-field input[type="tel"],
+.whatcleads-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.6em 0.75em;
+    border: 1px solid #757575;
+    border-radius: 2px;
+    background: #fff;
+    color: #1e1e1e;
+    font: inherit;
+    line-height: 1.4;
+}
+
+.whatcleads-field textarea {
+    min-height: 8em;
+    resize: vertical;
+}
+
+/* The focus ring stays visible. Only its colour is set. */
+.whatcleads-field input:focus,
+.whatcleads-field textarea:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+.whatcleads-required {
+    color: #b32d2e;
+}
+
+/* Error text and the red border share one colour that is readable on white. */
+.whatcleads-error {
+    display: block;
+    margin-top: 0.35em;
+    color: #b32d2e;
+    font-size: 0.875em;
+}
+
+.whatcleads-error[hidden] {
+    display: none;
+}
+
+.whatcleads-field [aria-invalid="true"] {
+    border-color: #b32d2e;
+    box-shadow: 0 0 0 1px #b32d2e;
+}
+
+.whatcleads-status {
+    margin: 0 0 1em;
+}
+
+/* Stays in the page even when empty, so screen readers announce what is added. */
+.whatcleads-status:empty {
+    margin: 0;
+}
+
+.whatcleads-status.is-error {
+    color: #b32d2e;
+    font-weight: 600;
+}
+
+.whatcleads-status.is-sending {
+    opacity: 0.8;
+}
+
+.whatcleads-submit[disabled] {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.whatcleads-success {
+    padding: 1em 1.25em;
+    border-left: 4px solid #00a32a;
+    background: #f0f6f0;
+    color: #1e1e1e;
+}
+
+.whatcleads-success:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.whatcleads-noscript,
+.whatcleads-notice {
+    padding: 0.75em 1em;
+    border-left: 4px solid #dba617;
+    background: #fcf9e8;
+    color: #1e1e1e;
+}
+
+/* The phone field is made by a library, which wraps it in .iti. */
+.whatcleads-field .iti {
+    display: block;
+    width: 100%;
+}

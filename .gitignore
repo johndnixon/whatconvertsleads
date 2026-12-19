@@ -1,0 +1,40 @@
+# Installed by Composer and npm (composer install, npm install).
+# composer.lock and package-lock.json are NOT listed: they are kept, so
+# everyone installs the same versions.
+/vendor/
+/node_modules/
+
+# Generated and left out: the release zip and its staging copy (bash bin/build.sh).
+# build/ (npm run build) and assets/vendor/intl-tel-input/ (bin/vendor-intl-tel-input.sh)
+# are generated too, but they ARE committed, so a clone works without a build.
+# After a change in src/, run npm run build and commit build/ with it.
+/dist/
+/*.zip
+
+# Tool caches and local overrides. phpunit.xml.dist and phpcs.xml.dist are kept;
+# a copy without ".dist" is one person's own settings.
+.phpunit.cache/
+.phpunit.result.cache
+/phpunit.xml
+/phpcs.xml
+/.phpcs.xml
+.eslintcache
+/coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets and local settings. This plugin reads none from files, but a stray
+# copy of a key must never be committed.
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

@@ -1,0 +1,89 @@
+// Styles for the admin screens. The WordPress components bring their own.
+
+.whatcleads-settings {
+    max-width: 640px;
+
+    // Space between the stacked messages and the form.
+    .components-notice {
+        margin: 12px 0;
+    }
+
+    .whatcleads-field {
+        margin-top: 20px;
+    }
+
+    .whatcleads-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 24px;
+    }
+
+    // Pushes Disconnect away from the everyday buttons.
+    .whatcleads-disconnect {
+        margin-left: auto;
+    }
+
+    // A field the server rejected: its help text becomes the error message.
+    .whatcleads-has-error {
+        .components-base-control__help {
+            color: #cc1818;
+        }
+
+        input {
+            border-color: #cc1818;
+        }
+    }
+}
+
+.whatcleads-leads {
+    max-width: 960px;
+
+    .components-notice {
+        margin: 12px 0;
+    }
+
+    // The date boxes, Apply and the quick ranges on one line.
+    .whatcleads-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: flex-end;
+        margin-top: 16px;
+    }
+
+    .whatcleads-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .whatcleads-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        margin: 16px 0 8px;
+    }
+
+    .whatcleads-updated {
+        color: #50575e;
+    }
+
+    .whatcleads-notice-actions {
+        margin: 4px 0 0;
+    }
+
+    .whatcleads-empty {
+        padding: 24px 0;
+        color: #50575e;
+    }
+
+    .whatcleads-pagination {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-top: 16px;
+    }
+}
