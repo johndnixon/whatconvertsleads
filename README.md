@@ -29,6 +29,24 @@ The PHP tests never call a real API: `wp_remote_request` is replaced in each tes
 
 **To build the release zip:** `bash bin/build.sh` writes `dist/whatconvertsleads-<version>.zip` (needs bash, rsync, zip, PHP and npm; Composer only if the plugin ever gets production packages, because it ships no `vendor/` folder today). Run the WordPress Plugin Check plugin on the unzipped copy before submitting.
 
+## Using the form
+
+Put the contact form on any page or post with the shortcode or the block. Each submission is sent to WhatConverts as a new lead.
+
+```
+[whatconverts_form]
+[whatconverts_form form_name="Contact page" button_text="Get in touch"]
+```
+
+The block is "WhatConverts Form" in the block editor (Widgets category). Its sidebar has the same two settings.
+
+| Option | What it does | Default | Longest |
+| --- | --- | --- | --- |
+| `form_name` | The name WhatConverts shows for the form, so leads from different pages can be told apart. It is sent as the lead's `form_name`. | `Website form` | 100 characters |
+| `button_text` | The label on the submit button. | `Send` | 40 characters |
+
+Longer values are cut, and any other shortcode attribute is ignored. The form has a fixed set of fields: name and email (required), phone and message (optional). Visitors see no form until the API token and secret are saved; an administrator sees a note with a link to the settings instead.
+
 ## Filters and actions
 
 All hooks start with `whatcleads_`. Add them from your theme's `functions.php` or from a plugin of your own.

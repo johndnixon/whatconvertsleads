@@ -1,5 +1,5 @@
 === WhatConverts Lead Connector ===
-Contributors: jnixon
+Contributors: REPLACE_ME
 Tags: whatconverts, leads, contact form, lead tracking, api
 Requires at least: 6.4
 Tested up to: 6.4
@@ -24,7 +24,8 @@ Put a contact form on any page with the shortcode or the block. Each submission 
 
 * Shortcode: `[whatconverts_form]`, or `[whatconverts_form form_name="Contact page" button_text="Get in touch"]`
 * Block: "WhatConverts Form" in the block editor (Widgets category), with the same two settings in the sidebar.
-* `form_name` is the name WhatConverts shows for the form, so leads from different pages can be told apart.
+* `form_name` is the name WhatConverts shows for the form, so leads from different pages can be told apart. The default is "Website form", and a longer name than 100 characters is cut.
+* `button_text` is the label on the submit button. The default is "Send", and a longer label than 40 characters is cut.
 
 The form has a fixed set of fields: name and email (required), phone and message (optional). The phone field accepts numbers from any country. Visitors see the form only after the API token and secret are saved.
 

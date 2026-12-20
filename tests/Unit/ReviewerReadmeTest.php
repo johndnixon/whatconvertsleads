@@ -13,7 +13,9 @@ declare( strict_types=1 );
 namespace WHATCLEADS\Tests\Unit;
 
 use PHPUnit\Framework\TestCase as PhpUnitTestCase;
+use WHATCLEADS\Frontend\FormRenderer;
 use WHATCLEADS\Settings;
+use WHATCLEADS\Submissions\Fields;
 use WHATCLEADS\Submissions\Queue;
 use WHATCLEADS\Submissions\RateLimiter;
 use WHATCLEADS\Submissions\Store;
@@ -263,5 +265,36 @@ final class ReviewerReadmeTest extends PhpUnitTestCase {
 			$this->assertStringContainsString( '`' . $file . '`', $this->text, $file );
 			$this->assertFileExists( $this->root . '/' . $file );
 		}
+	}
+
+	// ---- the shortcode and its options ----------------------------------------------------------------
+
+	public function test_both_readmes_document_the_shortcode_and_its_options_as_the_code_has_them(): void {
+		$readme_txt = (string) preg_replace( '/\s+/', ' ', (string) file_get_contents( $this->root . '/readme.txt' ) );
+
+		foreach ( array( 'README.md' => $this->text, 'readme.txt' => $readme_txt ) as $file => $text ) {
+			foreach ( array( '[whatconverts_form]', '[whatconverts_form form_name="Contact page" button_text="Get in touch"]', '`form_name`', '`button_text`', 'WhatConverts Form', 'Website form', '100 characters', '40 characters' ) as $needle ) {
+				$this->assertStringContainsString( $needle, $text, $file . ' should mention ' . $needle );
+			}
+		}
+
+		// The numbers and defaults written there are the ones in the code.
+		$this->assertSame( 100, Fields::MAX_FORM_NAME );
+		$this->assertSame( 'Website form', Fields::DEFAULT_FORM_NAME );
+		$this->assertSame( 40, ( new \ReflectionClassConstant( FormRenderer::class, 'MAX_BUTTON_TEXT' ) )->getValue() );
+
+		$renderer = (string) preg_replace( '/\s+/', ' ', (string) file_get_contents( $this->root . '/includes/Frontend/FormRenderer.php' ) );
+		$this->assertStringContainsString( "__( 'Send', 'whatconvertsleads' )", $renderer, 'The default button label is "Send".' );
+
+		// The shortcode has exactly these two attributes, and its tag is the one documented.
+		$source = (string) file_get_contents( $this->root . '/includes/Frontend/Shortcode.php' );
+		$this->assertSame( 1, preg_match( '/shortcode_atts\(\s*array\((.*?)\)\s*,/s', $source, $found ), 'Could not find the shortcode attributes.' );
+		preg_match_all( "/'([a-z_]+)'\\s*=>/", $found[1], $keys );
+		$this->assertSame( array( 'form_name', 'button_text' ), $keys[1] );
+		$this->assertStringContainsString( "'whatconverts_form'", $source );
+	}
+
+	public function test_the_using_the_form_section_comes_before_the_hooks(): void {
+		$this->assertMatchesRegularExpression( '/## Using the form.*## Filters and actions/s', $this->raw );
 	}
 }
