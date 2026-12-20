@@ -121,24 +121,6 @@ This file is for developers: it stays in the repository and is left out of the r
 
 **Revisit when.** The Settings screen moves under the top-level menu for good (then the link becomes the page, and the Settings menu entry can go).
 
-## 2026-12-18: brand styling of the Leads and Settings screens (tried, parked)
-
-**Status.** Built and checked, then put on hold the same day: the owner did not like the look. The screens are back to plain WordPress styling. The branded `src/style.scss` and `tests/Unit/BrandStyleTest.php` are kept outside the plugin, in `parked-brand-styling/`, so they can be brought back. The notes below describe that parked version.
-
-**Decision.** The two screens use the WhatConverts brand colors and nothing else from the brand: blue `#2263de` (Mariner), navy `#2a2f4b` (Martinique) and light blue `#baecf9` (Charlotte), taken from <https://brandfetch.com/whatconverts.com> on 2026-12-18. No logo, no custom font.
-
-**How.** Only `src/style.scss` changed, so no component or test in the React app did.
-
-- The accent color: WordPress components read `--wp-admin-theme-color` (and its two darker shades) for primary buttons, links, focus rings and toggles. The plugin sets them on its own container, `#whatcleads-app`. Nothing outside the container changes, and the admin color scheme the person chose still applies everywhere else.
-- The screen title is a navy band with a light blue edge. The Settings card has a blue top border. The Leads table heading row is navy text on light blue.
-- `tests/Unit/BrandStyleTest.php` reads the color variables and checks the pairings against WCAG 4.5:1 (white on blue and navy, blue on white and on the admin page color, navy on light blue). It also fails if light blue (1.3:1 on white) is used as a text, border or outline color, or if a rule outside `#whatcleads-app` and the two screen classes restyles the admin.
-
-**Why no logo.** The brand page is a third-party aggregator and its files could not be downloaded here. More important, a WhatConverts logo inside a plugin by another author suggests WhatConverts made or endorses it, and WordPress.org reviewers can ask about that. The plugin's name and slug already begin with the WhatConverts name (see the trademark note in the readme work). Add the logo only with WhatConverts's permission.
-
-**What this costs.** Inside the two screens the person's admin color scheme no longer sets the accent color. The brand blue passes contrast on white, so it is readable, but it is a choice made for the person.
-
-**Revisit when.** WhatConverts supplies approved brand assets, or the plugin is submitted under their name.
-
 ## 2026-12-18: the Settings API is used for registration and sanitizing, not for the form
 
 **Decision.** The scope says to use the Settings API. The plugin does, in these ways: `register_setting()` registers the one option (`whatcleads_settings`) in a settings group, with a sanitize callback, a default, and `show_in_rest` off. WordPress runs that callback on every `update_option()`, so the callback runs on each save, whichever way the save arrives. Saving through `options.php` with the plugin's settings group would also work and is covered by tests.
